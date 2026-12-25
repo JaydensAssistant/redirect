@@ -18,6 +18,7 @@ var file = p.get('file') || '';
 var target = 'obsidian://open?vault=' + encodeURIComponent(vault) + (file ? '&file=' + encodeURIComponent(file) : '');
 document.getElementById('link').href = target;
 location.replace(target);
+setTimeout(function(){ window.close(); }, 800);
 </script>
 </body>
 </html>
