@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening in Obsidian</title>
+<style>body{font-family:-apple-system,sans-serif;background:#1e1e1e;color:#dcddde;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}a{color:#7aa2f7}</style>
+</head>
+<body>
+<div>
+<p>Opening in Obsidian…</p>
+<p><a id="link" href="#">Tap here if nothing happens</a></p>
+</div>
+<script>
+var p = new URLSearchParams(location.search);
+var vault = p.get('vault') || 'Muse';
+var file = p.get('file') || '';
+var target = 'obsidian://open?vault=' + encodeURIComponent(vault) + (file ? '&file=' + encodeURIComponent(file) : '');
+document.getElementById('link').href = target;
+location.replace(target);
+</script>
+</body>
+</html>
